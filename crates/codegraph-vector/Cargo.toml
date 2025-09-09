@@ -27,6 +27,11 @@ rayon = { workspace = true }
 crossbeam-channel = { workspace = true }
 chrono = { workspace = true }
 futures = { workspace = true }
+num_cpus = { workspace = true }
+
+# OpenAI API client
+reqwest = { workspace = true, optional = true }
+
 
 [dev-dependencies]
 tokio-test = { workspace = true }
@@ -40,7 +45,12 @@ name = "knn_benchmark"
 harness = false
 
 [features]
-default = []
+default = ["openai"]
 faiss = ["dep:faiss"]
 persistent = ["dep:memmap2", "dep:flate2"]
 gpu = ["faiss/gpu"]
+openai = ["dep:reqwest"]
+
+[[example]]
+name = "rag_demo"
+path = "examples/rag_demo.rs"
