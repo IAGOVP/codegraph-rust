@@ -77,23 +77,12 @@ impl QwenClient {
         }
     }
 
-    /// Generate semantic analysis using Qwen2.5-Coder
+    /// Generate semantic analysis using Qwen2.5-Coder with optimized prompts
     pub async fn analyze_codebase(&self, query: &str, context: &str) -> Result<QwenResult> {
         let start_time = Instant::now();
 
-        let prompt = format!(
-            "You are Qwen2.5-Coder providing comprehensive codebase analysis for MCP-calling LLMs.\n\n\
-            ANALYSIS REQUEST: {}\n\n\
-            CODEBASE CONTEXT:\n{}\n\n\
-            Provide structured analysis that enables powerful LLMs to understand this codebase:\n\n\
-            1. SEMANTIC_UNDERSTANDING: What functionality exists and how it works\n\
-            2. ARCHITECTURAL_CONTEXT: How components fit together\n\
-            3. PATTERNS_DETECTED: Consistent patterns and conventions\n\
-            4. QUALITY_ASSESSMENT: Code quality and best practices\n\
-            5. GENERATION_GUIDANCE: How to generate code that fits this codebase\n\n\
-            Be detailed and actionable for code generation and understanding.",
-            query, context
-        );
+        // Use optimized prompt structure for Qwen2.5-Coder
+        let prompt = crate::prompts::build_semantic_analysis_prompt(query, context);
 
         let request = OllamaRequest {
             model: self.config.model_name.clone(),
