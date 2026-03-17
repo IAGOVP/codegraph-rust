@@ -43,7 +43,7 @@ lru = { workspace = true }
 reqwest = { workspace = true, optional = true }
 
 # ONNX Runtime provider (optional)
-ort = { version = "2.0.0-rc.10", optional = true, default-features = false, features = ["std", "ndarray", "download-binaries"] }
+ort = { version = "2.0.0-rc.12", optional = true, default-features = false, features = ["std", "ndarray", "download-binaries"] }
 semchunk-rs = { workspace = true }
 fxhash = "0.2.1"
 
