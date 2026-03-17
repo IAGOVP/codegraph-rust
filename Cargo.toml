@@ -129,7 +129,7 @@ crossbeam-channel = "0.5"
 crossbeam-utils = "0.8"
 crossbeam-queue = "0.3"
 crossbeam-skiplist = "0.1"
-arc-swap = "1.7"
+arc-swap = "1.8"
 
 
 # System Information
