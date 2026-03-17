@@ -96,7 +96,7 @@ fastrand = "2.0"
 governor = { version = "0.10.1" }
 lazy_static = "1.4.0"
 # Async Runtime
-tokio = { version = "1.39", features = ["full"] }
+tokio = { version = "1.50", features = ["full"] }
 async-trait = "0.1"
 futures = "0.3"
 rmcp = { version = "0.12.0", features = ["server", "transport-io", "transport-streamable-http-server"] }
