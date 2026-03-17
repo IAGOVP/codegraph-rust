@@ -100,7 +100,7 @@ jobs:
       run: cargo install cargo-audit --locked
 
     - name: Cache Cargo audit database
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: ~/.cargo/advisory-db
         key: cargo-audit-db-${{ github.run_id }}
@@ -218,7 +218,7 @@ jobs:
         choco install protoc
 
     - name: Setup Cargo cache
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: |
           ~/.cargo/bin/
@@ -291,7 +291,7 @@ jobs:
         sudo apt-get install -y build-essential pkg-config libssl-dev protobuf-compiler
 
     - name: Setup Cargo cache
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: |
           ~/.cargo/bin/
@@ -336,7 +336,7 @@ jobs:
         cargo install cargo-machete cargo-udeps --locked
 
     - name: Setup Cargo cache
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: |
           ~/.cargo/bin/
@@ -403,7 +403,7 @@ jobs:
         choco install protoc
 
     - name: Setup Cargo cache
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: |
           ~/.cargo/bin/
@@ -516,7 +516,7 @@ jobs:
         sudo apt-get install -y build-essential pkg-config libssl-dev protobuf-compiler
 
     - name: Setup Cargo cache
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: |
           ~/.cargo/bin/
